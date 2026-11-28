@@ -21,7 +21,7 @@ from rail_data import fetch_rail, LTA_PAGE, LTA_FILES, ROUTES
 
 ROOT = Path(__file__).resolve().parents[1]
 HAWKERS = 'https://api-open.data.gov.sg/v1/public/api/datasets/d_4a086da0a5553be1d89383cd90d07ecd/poll-download'
-CURL = ['curl', '-sSL', '--retry', '2', '--max-time', '120']
+CURL = ['curl', '-sSL', '--retry', '2', '--retry-connrefused', '--max-time', '120']
 
 
 def fetch(url, *args):
