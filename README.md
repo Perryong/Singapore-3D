@@ -39,13 +39,17 @@ slider, click layers/callouts for their data.
 
 ## Weather
 
-`weather.html` shows live official forecasts on the same map: the 2-hour
-forecast for all 47 NEA areas, the 24-hour regional forecast with its time
-periods, and the 4-day outlook — fetched in the browser from data.gov.sg's
-open real-time APIs (no key). Forecasts © data.gov.sg. The Radar tab
-(default) animates the last two hours of NEA rain-radar frames (5-minute
-snapshots, © NEA / weather.gov.sg) with live temperature and wind readings
-from island-wide stations.
+[`weather.html`](weather.html) opens the live Singapore weather map with wind,
+NEA rain radar, temperature and humidity. Station dots mark measurements.
+Colour fields estimate conditions between stations. The timeline shows the
+last three hours in Singapore time.
+
+[`weather-forecast.html`](weather-forecast.html) has the official 2-hour
+area forecasts, the 24-hour regional forecast, and the 4-day outlook.
+
+The map layout and wind rendering are adapted from the
+[Singapore Housing Lab weather page](https://github.com/Perryong/singapore-housing-lab/tree/d29494f0e85bb66571a7c1184d2248df5b2d21f8/web).
+The basemap uses OneMap. Observations and radar come from NEA via data.gov.sg.
 
 ## Re-baking the data
 

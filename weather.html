@@ -1,65 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Singapore weather — live forecasts</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Singapore weather map · Singapore 3D</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2712%27 fill=%27%23E8931C%27/%3E%3C/svg%3E"
+    />
     <meta
       name="description"
-      content="Live 2-hour, 24-hour and 4-day Singapore weather forecasts from data.gov.sg on an interactive map."
+      content="Live Singapore weather on a map: animated wind, NEA rain radar, temperature and humidity, with a three-hour replay."
     />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Saira+Condensed:wght@500;600;700&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="./css/fonts/schibsted-grotesk-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <link rel="stylesheet" href="./css/weather.css" />
-
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "https://unpkg.com/three@0.164.0/build/three.module.js",
-          "three/addons/": "https://unpkg.com/three@0.164.0/examples/jsm/"
-        }
-      }
-    </script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <link rel="stylesheet" href="./css/weather-map.css" />
   </head>
-
   <body>
-    <div class="sheet">
-      <header class="sheet__head">
-        <div class="ident">
-          <h1 class="ident__designation">SINGAPORE</h1>
-          <p class="ident__type">WEATHER FORECAST</p>
-          <p class="ident__sub">
-            Live from data.gov.sg · <span id="updated" aria-live="polite">loading…</span>
-            · <a href="./">← Home</a>
-          </p>
-        </div>
-        <div class="tabs">
-          <div role="tablist">
-            <button type="button" class="tab is-on" data-tab="radar" role="tab" aria-selected="true">Radar</button>
-            <button type="button" class="tab" data-tab="2h" role="tab" aria-selected="false">2-hour</button>
-            <button type="button" class="tab" data-tab="24h" role="tab" aria-selected="false">24-hour</button>
-            <button type="button" class="tab" data-tab="4d" role="tab" aria-selected="false">4-day</button>
-          </div>
-          <button type="button" id="btn-refresh" class="reset">Refresh</button>
-        </div>
-      </header>
-
-      <main class="wx-body">
-        <section class="field">
-          <canvas id="field" aria-label="Map of Singapore with weather forecasts"></canvas>
-          <div id="marker-layer"></div>
-          <p class="attrib">Imagery © Esri — Source: Esri, Maxar, Earthstar Geographics · Forecasts © data.gov.sg · Radar © NEA / weather.gov.sg</p>
-        </section>
-        <aside id="panel" class="panel panel--data">
-          <div class="panel__head"><h2 id="panel-title">Rain radar</h2></div>
-          <div id="panel-body" class="data" role="tabpanel"></div>
-        </aside>
-      </main>
+    <div id="map" aria-label="Map of Singapore"></div>
+    <canvas id="trails" aria-hidden="true"></canvas>
+    <header>
+      <a class="brand" href="./" aria-label="Singapore 3D home"
+        >Singapore <span>3D</span> weather</a
+      >
+      <div id="status" role="status">Loading live data…</div>
+    </header>
+    <nav id="rail" aria-label="Weather layers">
+      <button type="button" data-layer="wind" aria-pressed="true">Wind</button>
+      <button type="button" data-layer="rain" aria-pressed="true">
+        Rain radar
+      </button>
+      <button type="button" data-layer="temp" aria-pressed="false">
+        Temperature
+      </button>
+      <button type="button" data-layer="hum" aria-pressed="false">
+        Humidity
+      </button>
+    </nav>
+    <div id="legend"></div>
+    <aside id="card" aria-labelledby="place" hidden>
+      <h2 id="place">Weather here</h2>
+      <button type="button" aria-label="Close weather details">×</button>
+      <p id="place-time"></p>
+      <p>Wind <b data-reading="wind"></b></p>
+      <p>Rain <b data-reading="rain"></b></p>
+      <p>
+        Temperature <b data-reading="temp"></b> · Humidity
+        <b data-reading="hum"></b>
+      </p>
+      <small
+        >Readings are measured at stations. Estimates use nearby
+        stations.</small
+      >
+    </aside>
+    <div id="time" role="group" aria-label="Timeline">
+      <button type="button" id="play" aria-label="Play">▶</button>
+      <div id="stamp"></div>
+      <input
+        id="scrub"
+        type="range"
+        min="0"
+        max="12"
+        step="1"
+        value="12"
+        aria-label="Moment to show"
+      />
+      <span id="ends">3 h ago to now</span>
+      <button type="button" id="toNow" hidden>Back to now</button>
     </div>
-    <script type="module" src="./js/weather/app.js"></script>
+    <p id="note">
+      Station dots · Estimated colour fields ·
+      <a href="./weather-forecast.html">Forecasts</a>
+    </p>
+    <script type="module" src="./js/weather/live-map.js"></script>
   </body>
 </html>
