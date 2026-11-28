@@ -1,0 +1,357 @@
+@font-face {
+  font-family: "Schibsted Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(./fonts/schibsted-grotesk-latin.woff2) format("woff2");
+}
+:root {
+  --ink: #f4f7f6;
+  --muted: #a9b6bb;
+  --bg: #141c20;
+  --glass: rgba(20, 28, 32, 0.88);
+  --accent: #e8931c;
+  --accent-ink: #2a1a00;
+}
+[hidden] {
+  display: none !important;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    14px/1.4 "Schibsted Grotesk",
+    system-ui,
+    sans-serif;
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+#map {
+  position: fixed;
+  inset: 0;
+  background: #1a2428;
+  font: inherit;
+}
+#trails {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 450;
+}
+.leaflet-tile-pane {
+  filter: brightness(0.55) saturate(0.5) contrast(1.05);
+}
+.leaflet-control-zoom a {
+  background: var(--glass) !important;
+  color: var(--ink) !important;
+  border-color: #3c4b51 !important;
+}
+.leaflet-control-attribution {
+  background: rgba(20, 28, 32, 0.7) !important;
+  color: var(--muted) !important;
+  font-size: 10px;
+}
+.leaflet-control-attribution a {
+  color: #c7d2d6 !important;
+}
+header {
+  position: fixed;
+  z-index: 700;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+}
+header > * {
+  pointer-events: auto;
+}
+.brand,
+#status {
+  background: var(--glass);
+  border-radius: 99px;
+  padding: 8px 15px;
+}
+.brand {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand span {
+  color: var(--accent);
+}
+#status {
+  font-weight: 600;
+  font-size: 13px;
+  text-align: right;
+}
+#status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: 1px;
+}
+#status.live::before {
+  background: #46c37b;
+}
+#rail {
+  position: fixed;
+  z-index: 700;
+  left: 14px;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 7px;
+}
+#rail button {
+  border: 0;
+  border-radius: 99px;
+  background: var(--glass);
+  padding: 8px 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+#rail button[data-state]:not([data-state=""]) {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+#rail button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 650;
+}
+#legend {
+  position: fixed;
+  z-index: 700;
+  right: 14px;
+  top: 72px;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 11px;
+  text-align: center;
+}
+#legend div {
+  background: var(--glass);
+  border-radius: 10px;
+  padding: 6px;
+  width: 48px;
+}
+#legend b {
+  display: block;
+  margin-bottom: 4px;
+}
+#legend i {
+  display: block;
+  font-style: normal;
+  padding: 2px 0;
+  color: #fff;
+  text-shadow: 0 0 3px #000;
+}
+#legend i.flat {
+  padding: 0;
+  height: 7px;
+}
+#legend small {
+  display: block;
+  font-size: 9.5px;
+  color: var(--muted);
+  padding: 2px 0;
+}
+#card {
+  position: fixed;
+  z-index: 700;
+  right: 124px;
+  top: 72px;
+  width: 290px;
+  background: var(--glass);
+  border-radius: 12px;
+  padding: 12px 14px;
+  line-height: 1.5;
+}
+#card h2 {
+  margin: 0 24px 3px 0;
+  font-size: 15px;
+}
+#card p {
+  margin: 0;
+}
+#card small {
+  display: block;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.4;
+  margin-top: 5px;
+}
+#card button {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  font-size: 18px;
+  line-height: 1;
+}
+#time {
+  position: fixed;
+  z-index: 700;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--glass);
+  border-radius: 14px;
+  padding: 8px 14px;
+}
+#play {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13px;
+}
+#stamp {
+  flex: none;
+  font-weight: 650;
+  min-width: 112px;
+  white-space: nowrap;
+}
+#scrub {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--accent);
+  height: 28px;
+}
+#ends {
+  flex: none;
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+#toNow {
+  flex: none;
+  border: 1px solid #46555b;
+  border-radius: 8px;
+  background: none;
+  padding: 5px 10px;
+  font-weight: 600;
+}
+.leaflet-bottom {
+  bottom: 68px;
+}
+#note a {
+  color: var(--ink);
+}
+#note {
+  position: fixed;
+  z-index: 700;
+  left: 14px;
+  bottom: 72px;
+  margin: 0;
+  background: var(--glass);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+@media (max-width: 700px) {
+  .brand,
+  #status {
+    font-size: 13px;
+    padding: 7px 12px;
+  }
+  #rail {
+    top: 60px;
+    left: 0;
+    right: 0;
+    padding: 0 14px;
+    flex-direction: row;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  #legend {
+    top: 108px;
+    font-size: 10px;
+  }
+  #legend div {
+    width: 40px;
+    padding: 4px;
+  }
+  #time {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+  #stamp {
+    min-width: 0;
+    font-size: 12px;
+  }
+  #ends {
+    display: none;
+  }
+  .leaflet-bottom {
+    bottom: 84px;
+  }
+  #card {
+    left: 14px;
+    right: 14px;
+    top: auto;
+    bottom: 112px;
+    width: auto;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  #note {
+    left: 14px;
+    bottom: 60px;
+    right: auto;
+    font-size: 10px;
+    padding: 3px 8px;
+    max-width: calc(100vw - 28px);
+  }
+  .leaflet-control-attribution {
+    margin-bottom: 0 !important;
+    font-size: 9px;
+  }
+  .leaflet-control-zoom {
+    display: none;
+  }
+}
