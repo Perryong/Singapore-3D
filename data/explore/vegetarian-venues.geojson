@@ -23,7 +23,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1736\""
       }
     },
     {
@@ -48,7 +49,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1735\""
       }
     },
     {
@@ -73,7 +75,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1734\""
       }
     },
     {
@@ -98,7 +101,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1733\""
       }
     },
     {
@@ -123,7 +127,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1729\""
       }
     },
     {
@@ -148,7 +153,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1727\""
       }
     },
     {
@@ -173,7 +179,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1722\""
       }
     },
     {
@@ -198,7 +205,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1703\""
       }
     },
     {
@@ -223,7 +231,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1687\""
       }
     },
     {
@@ -248,7 +257,8 @@
         "dietEvidence": "Official vegetarian brand outlet listing",
         "verifiedAt": "2026-09-26",
         "locationSource": "https://www.greendot.sg/contact-us/locate-us/",
-        "locationPrecision": "Operator map pin; refer to unit number"
+        "locationPrecision": "Operator map pin; refer to unit number",
+        "listingMatch": "data-post-id=\"1644\""
       }
     },
     {
@@ -271,7 +281,8 @@
         "diet": "vegetarian",
         "dietSource": "https://orders.greendot.sg/",
         "dietEvidence": "Official vegetarian brand ordering directory",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "#B1-K8"
       }
     },
     {
@@ -294,7 +305,9 @@
         "diet": "vegan",
         "dietSource": "https://www.veganburg.com/location",
         "dietEvidence": "Vegetarian/vegan venue described by operator or mall directory",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "44 Jalan Eunos",
+        "closureMatch": "VeganBurg Eunos"
       }
     },
     {
@@ -315,9 +328,10 @@
         "hours": "Su-Th 11:30-21:30; Fr-Sa 11:30-22:30",
         "source": "OpenStreetMap location · operator/mall listing review",
         "diet": "vegan",
-        "dietSource": "https://www.nomvnom.com/contact-us",
+        "dietSource": "https://nomvnombistro.oddle.me/en_SG/stores",
         "dietEvidence": "Vegetarian/vegan venue described by operator or mall directory",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "#03-105/106/107"
       }
     },
     {
@@ -340,7 +354,8 @@
         "diet": "vegetarian",
         "dietSource": "https://www.gokulraasvegetarian.com.sg/faq.php",
         "dietEvidence": "Vegetarian/vegan venue described by operator or mall directory",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "19 Upper Dickson Road"
       }
     },
     {
@@ -364,7 +379,8 @@
         "dietSource": "https://railmall.com.sg/our-stores/green-on-earth-vegetarian-cafe/",
         "dietEvidence": "Vegetarian/vegan venue described by operator or mall directory",
         "addressSource": "https://railmall.com.sg/wp-content/uploads/2026/02/CNY-Operating-Hours-as-of-12-Feb-2026.pdf",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "Green on Earth Vegetarian Café"
       }
     },
     {
@@ -387,7 +403,9 @@
         "diet": "vegetarian",
         "dietSource": "https://fortunecentre.sg/exploring-fortune-centre-bugis/",
         "dietEvidence": "Vegetarian/vegan venue described by operator or mall directory",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "Pine Tree Cafe (#02-09/13)",
+        "closureMatch": "Pine Tree Cafe (#02-13)"
       }
     },
     {
@@ -410,7 +428,9 @@
         "diet": "vegetarian",
         "dietSource": "https://fortunecentre.sg/exploring-fortune-centre-bugis/",
         "dietEvidence": "Vegetarian/vegan venue described by operator or mall directory",
-        "verifiedAt": "2026-09-26"
+        "verifiedAt": "2026-09-26",
+        "listingMatch": "Pine Tree Cafe (#02-09/13)",
+        "closureMatch": "Pine Tree Cafe (#02-09)"
       }
     }
   ]

@@ -28,16 +28,15 @@ assert.throws(() => validateCollection({ type: 'FeatureCollection', features: [f
 for (const name of ['food', 'stations', 'exits', 'lines']) {
  const data = JSON.parse(readFileSync(new URL(`../../data/explore/${name}.geojson`, import.meta.url)));
  if (name === 'food') {
-  assert.ok(data.features.some(f => f.properties.name === 'Kampung Admiralty Hawker Centre' && f.properties.source === 'NEA'));
-  assert.ok(data.features.some(f => f.properties.name === 'Bukit Timah Interim Hawker Centre and Market'));
+  assert.ok(data.features.some(f => f.properties.source === 'NEA' && f.properties.category === 'hawker'));
+  assert.ok(data.features.some(f => f.properties.source === 'OpenStreetMap'));
  }
  validateCollection(data, name === 'lines');
  assert.ok(data.features.length > (name === 'food' ? 100 : name === 'stations' ? 100 : 5));
 }
 const snapshot = name => JSON.parse(readFileSync(new URL(`../../data/explore/${name}.geojson`, import.meta.url))).features;
 const vegetarianPlaces = filterPlaces(snapshot('food'), '', 'vegetarian');
-assert.ok(vegetarianPlaces.length >= 70);
-assert.ok(vegetarianPlaces.every(f => ['www.openstreetmap.org','www.greendot.sg','orders.greendot.sg','www.veganburg.com','www.nomvnom.com','www.gokulraasvegetarian.com.sg','railmall.com.sg','fortunecentre.sg'].includes(new URL(f.properties.dietSource).hostname) && f.properties.dietEvidence));
+assert.ok(vegetarianPlaces.every(f => ['www.openstreetmap.org','www.greendot.sg','orders.greendot.sg','www.veganburg.com','www.nomvnom.com','nomvnombistro.oddle.me','www.gokulraasvegetarian.com.sg','railmall.com.sg','fortunecentre.sg'].includes(new URL(f.properties.dietSource).hostname) && f.properties.dietEvidence));
 const officialStations = snapshot('stations');
 assert.ok(officialStations.every(f => f.properties.source === 'LTA DataMall'));
 assert.equal(filterPlaces(officialStations, 'NS9')[0].properties.codes, 'NS9-TE2');

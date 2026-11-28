@@ -208,7 +208,7 @@ function select(feature, fly = true) {
   const fact = el('p', 'fact'); fact.append(el('span', 'fact-label', label), document.createTextNode(value)); facts.append(fact);
  }
  box.append(facts);
- if (p.dietSource && /^https:\/\/(www\.)?(openstreetmap\.org|gokulraasvegetarian\.com\.sg|greendot\.sg|orders\.greendot\.sg|veganburg\.com|nomvnom\.com|railmall\.com\.sg|fortunecentre\.sg)\//.test(p.dietSource)) {
+ if (p.dietSource && /^https:\/\/(www\.)?(openstreetmap\.org|gokulraasvegetarian\.com\.sg|greendot\.sg|orders\.greendot\.sg|veganburg\.com|nomvnom\.com|nomvnombistro\.oddle\.me|railmall\.com\.sg|fortunecentre\.sg)\//.test(p.dietSource)) {
   const source = el('a', 'external', 'View dietary source ↗'); source.href = p.dietSource; source.target = '_blank'; source.rel = 'noopener noreferrer'; box.append(source);
  }
 
@@ -243,10 +243,10 @@ async function loadData() {
   } catch (error) { errors[name] = error.message; }
  }));
  try {
-  const response = await fetch('./data/explore/metadata.json'); if (!response.ok) throw new Error('Missing metadata');
+  const response = await fetch('./data/explore/metadata.json', { cache: 'no-cache' }); if (!response.ok) throw new Error('Missing metadata');
   const metadata = await response.json(), date = new Date(metadata.fetched);
-  const formatted = Number.isFinite(date.getTime()) ? date.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric' }) : 'date unavailable';
-  $('snapshot-date').textContent = `Food downloaded ${formatted}; rail downloaded ${new Date(metadata.railFetched).toLocaleDateString('en-SG')}. LTA editions: stations March 2026, codes January 2025, exits July 2026. Source coverage varies.`;
+  const formatted = Number.isFinite(date.getTime()) ? date.toLocaleDateString('en-SG', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Singapore' }) : 'date unavailable';
+  $('snapshot-date').textContent = `Food refreshed ${formatted} (SGT). Rail downloaded ${new Date(metadata.railFetched).toLocaleDateString('en-SG', { timeZone: 'Asia/Singapore' })}. LTA editions: stations March 2026, codes January 2025, exits July 2026. Source coverage varies.`;
   $('coverage').textContent = `Public data · ${formatted} · coverage varies`;
  } catch { $('snapshot-date').textContent = 'Snapshot date unavailable.'; }
  update();

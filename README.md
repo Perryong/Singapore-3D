@@ -119,8 +119,8 @@ checked-in snapshots and remains usable if the basemap fails. No API key,
 React migration or build step is required. ThreeUI remains installed but is
 not needed for this page's native HTML controls.
 
-Data in `data/explore/` contains 8,386 named food places, 143 MRT stations,
-528 entrance points and six MRT lines. NEA records are combined with mapped
+Data in `data/explore/` contains named food places, 143 MRT stations, 528
+entrance points and six MRT lines. NEA records are combined with mapped
 OpenStreetMap restaurants, cafés and other food outlets. Coverage is not a
 complete list of individual stalls. `metadata.json` records the download
 date and source links; source records may be older. Rail data is a snapshot,
@@ -137,18 +137,37 @@ tools/.venv/bin/python tools/rail_data_test.py
 node js/explore/core.test.mjs
 ```
 
-Omit `--rail-only` to also refresh food. The importer uses the existing geospatial
-Python environment plus xlrd for LTA’s XLS code list, and `curl` with verified HTTPS;
-Overpass may time out or rate-limit large queries. Snapshots are validated
-before replacing the existing datasets. Source attribution:
+Omit `--rail-only` to also refresh food. Rail imports need the geospatial Python
+environment, xlrd for LTA’s code list, and curl. The importer validates the
+snapshots before replacing the existing datasets.
+
+### Weekend food refresh
+
+GitHub Actions starts **Refresh explorer food directory** every Saturday at
+**7:17 am SGT** (Friday 23:17 UTC). To run it again, choose **Run workflow** on
+the [workflow page](https://github.com/Perryong/Singapore-3D/actions/workflows/refresh-food.yml)
+and select `main`. To run only the food scan locally, install `osmium==4.3.2`
+and `shapely==2.2.0`, then run `python3 tools/fetch_explore.py --food-only`.
+
+The scan compares NEA hawker centres, the Singapore records in Geofabrik’s
+checksummed OpenStreetMap extract, and the cited curated venue listings. It
+keeps missing records for review and retires outlets when the source reports a
+closure. Curated venues require explicit closure wording tied to their listing.
+The run summary lists additions, changes, removals and records to review.
+
+The workflow validates and publishes the food snapshot and metadata together.
+If a download or validation fails, the last successful directory stays online.
+The explorer displays the successful scan date in Singapore time.
+
+### Data sources
 
 - [NEA hawker centres](https://data.gov.sg/datasets/d_4a086da0a5553be1d89383cd90d07ecd/view), Singapore Open Data Licence.
-- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL; food data fetched through Overpass.
+- [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. Food records come from [Geofabrik’s regional extract](https://download.geofabrik.de/asia/malaysia-singapore-brunei.html).
 - [LTA DataMall](https://datamall.lta.gov.sg/content/datamall/en/static-data.html): March 2026 station footprints, January 2025 code list and July 2026 exits. Markers use interior footprint points; only code-matched MRT stations and their entrances are included. Repeated exit labels may represent distinct entrances.
 - Rail geometry comes directly from eight OpenStreetMap route relations (including branches), recorded in metadata. OSM routes may be newer than LTA station coverage. No SG Rail Data dependency remains.
 - Basemap © OpenFreeMap, OpenMapTiles and OpenStreetMap contributors.
 
-The Vegetarian filter beside More food includes 75 existing venues tagged
+The Vegetarian filter beside More food includes venues tagged
 `diet:vegetarian=only` or `diet:vegan=only` in the OSM food snapshot. It retains
 restaurant/café categories and links each dietary label to its OSM source.
 Venues offering only some vegetarian options are excluded. This is community
