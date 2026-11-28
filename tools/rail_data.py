@@ -5,9 +5,6 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-import geopandas as gpd
-import xlrd
-from shapely import union_all
 
 LTA_PAGE = 'https://datamall.lta.gov.sg/content/datamall/en/static-data.html'
 LTA_FILES = {
@@ -29,6 +26,9 @@ def station_key(name):
 
 
 def build_stations(footprints, code_rows, previous=()):
+    import geopandas as gpd
+    from shapely import union_all
+
     names, codes = {}, {}
     for row in code_rows:
         code, name = str(row[0]).strip(), str(row[1]).strip()
@@ -107,6 +107,9 @@ def build_lines(raw_routes):
 
 
 def fetch_rail(directory, cached=False, previous=()):
+    import geopandas as gpd
+    import xlrd
+
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     def download(url, path):
