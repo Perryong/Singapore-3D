@@ -1,29 +1,79 @@
-name: Deploy to GitHub Pages
+name: Check and deploy to GitHub Pages
 
-# Trigger: anything landing on `main` (a merged PR is a push to main),
-# plus a manual run from the Actions tab.
 on:
+  pull_request:
+    branches: [main]
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      revision:
+        description: Validated food snapshot commit on main
+        required: true
+        type: string
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 jobs:
-  deploy:
+  test:
+    name: Test the site and directory
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --ignore-scripts
+      - run: npx --no-install playwright install --with-deps chromium
+      - run: node --test js/*/*.test.mjs
+      - run: python -m pip install geopandas xlrd
+      - name: Run offline data checks
+        run: |
+          for test in tools/*_test.py; do
+            python "$test"
+          done
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages-production
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
-      # No build step: the site is static ES modules served from the repo
-      # root (index.html, urban.html, js/, css/, data/).
+        with:
+          ref: ${{ inputs.revision || github.sha }}
+      - name: Check that this revision is still current
+        id: revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          main=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ "$(git rev-parse HEAD)" == "$main" ]]; then
+            echo "current=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "A newer revision is on main. Skipping this deployment." >> "$GITHUB_STEP_SUMMARY"
+          fi
       - uses: actions/upload-pages-artifact@v3
+        if: steps.revision.outputs.current == 'true'
         with:
           path: .
       - id: deployment
+        if: steps.revision.outputs.current == 'true'
         uses: actions/deploy-pages@v4

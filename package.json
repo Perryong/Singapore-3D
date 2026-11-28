@@ -1,5 +1,9 @@
 {
   "dependencies": {
     "@designcodeio/threeui": "^1.2.0"
+  },
+  "devDependencies": {
+    "leaflet": "1.9.4",
+    "playwright": "1.65.1"
   }
 }
